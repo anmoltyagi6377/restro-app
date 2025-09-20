@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order - Spice Haven</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Spice Haven</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/#Menu">Menu</a></li>
+                <li><a href="/#About">About</a></li>
+                <li><a href="/#Contact">Contact</a></li>
+                {% if username %}
+                    <li><a href="/profile">Welcome, {{ username }}</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                {% else %}
+                    <li><a href="/login">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="order-container">
+        <h2>Your Order</h2>
+        <div id="orderItems"></div>
+        <div class="order-summary">
+            <div class="total">Total: <span id="orderTotal">₹0</span></div>
+            <button id="confirmOrder" class="order-confirm-btn">Confirm Order</button>
+        </div>
+    </main>
+
+    <script>
+        // Add order-specific JavaScript here
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderItems = document.getElementById('orderItems');
+            const orderTotal = document.getElementById('orderTotal');
+            const confirmBtn = document.getElementById('confirmOrder');
+
+            // Get order data from localStorage if it exists
+            const orderData = JSON.parse(localStorage.getItem('currentOrder') || '{"items": [], "total": 0}');
+
+            // Display order items
+            orderData.items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <span class="item-name">${item.name}</span>
+                    <span class="item-quantity">x${item.quantity}</span>
+                    <span class="item-price">₹${item.price * item.quantity}</span>
+                `;
+                orderItems.appendChild(itemElement);
+            });
+
+            // Update total
+            orderTotal.textContent = `₹${orderData.total}`;
+
+            // Handle order confirmation
+            confirmBtn.addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/order', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(orderData)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        alert('Order placed successfully!');
+                        // Clear the order from localStorage
+                        localStorage.removeItem('currentOrder');
+                        // Redirect to home page
+                        window.location.href = '/';
+                    } else {
+                        alert('Failed to place order. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while placing your order.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

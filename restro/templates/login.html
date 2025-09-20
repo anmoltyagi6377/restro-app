@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Signup</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='login.css')}}">
+  
+</head>
+<body>
+  <div class="wrapper" id="formwrapper">
+    
+    <!-- Login Form -->
+    <div class="form-container Login">
+      <h2>Login</h2>
+      <form method="POST" action="/login">
+       <input type="text" name="identifier" placeholder="Email, username or phone number..." required />
+       <input type="password" name="password" placeholder="Password..." required />
+        <a href="/forgot" class="forgot-password">Forgot password?</a>
+        <button type="submit" class="submit-btn">Login</button>
+        {% if login_message %}
+        <div class="response-message">{{ login_message }}</div>
+        {% endif %}
+        <div class="social-login">
+          <div class="social-btn google" title="Sign in with Google">
+            <a href="/google_auth"></a>
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="white" d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.3-1.4 3.82-5.27 3.82-3.17 0-5.76-2.62-5.76-5.85s2.59-5.85 5.76-5.85c1.81 0 3.02.77 3.71 1.43l2.53-2.45C17.5 3.9 15.1 3 12.17 3 6.92 3 2.83 7.08 2.83 12.33s4.09 9.33 9.34 9.33c5.4 0 8.97-3.78 8.97-9.1 0-.61-.08-1.21-.2-1.76z"/>
+            </svg>
+          </div>
+          <div class="social-btn facebook" title="Sign in with Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="white" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 17 22 12z"/>
+            </svg>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="form-container signin">
+      <h2>Signup</h2>
+      <form method="POST" action="/signup">
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <input type="password" name="confirm" placeholder="Confirm Password" required />
+        <label class="accept-terms">
+          <input type="checkbox" required /> I accept all terms & conditions
+        </label>
+        <button type="submit" class="submit-btn">Signup</button>
+        {% if signup_message %}
+        <div class="response-message">{{ signup_message }}</div>
+        {% endif %}
+        <div class="social-login">
+          <div class="social-btn google" title="Sign in with Google">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="white" d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.3-1.4 3.82-5.27 3.82-3.17 0-5.76-2.62-5.76-5.85s2.59-5.85 5.76-5.85c1.81 0 3.02.77 3.71 1.43l2.53-2.45C17.5 3.9 15.1 3 12.17 3 6.92 3 2.83 7.08 2.83 12.33s4.09 9.33 9.34 9.33c5.4 0 8.97-3.78 8.97-9.1 0-.61-.08-1.21-.2-1.76z"/>
+            </svg>
+          </div>
+          <div class="social-btn facebook" title="Sign in with Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="white" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 17 22 12z"/>
+            </svg>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Toggle Section -->
+    <div class="toggle-container">
+      <h2 id="toggleheading">Don't have an account?</h2>
+      <p id="toggle-text">Sign up to get an account</p>
+      <button id="switch-btn" class="switch-btn">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- Toggle Script -->
+   <form onsubmit="return validateSignup()">
+  <!-- existing inputs -->
+</form>
+
+<script>
+  function validateSignup() {
+    const pw = document.querySelector('.signin input[placeholder="Password"]').value;
+    const cpw = document.querySelector('.signin input[placeholder="Confirm Password"]').value;
+    if (pw !== cpw) {
+      alert("Passwords do not match!");
+      return false;
+    }
+    return true;
+  }
+</script>
+  <script>
+    const wrapper = document.getElementById("formwrapper");
+    const togglebtn = document.getElementById("switch-btn");
+    const toggleheading = document.getElementById("toggleheading");
+    const toggletext = document.getElementById("toggle-text");
+
+    togglebtn.addEventListener("click", () => {
+      wrapper.classList.toggle("active");
+      if (wrapper.classList.contains("active")) {
+        toggleheading.textContent = "Already have an account?";
+        toggletext.textContent = "Login to your account";
+        togglebtn.textContent = "Login";
+      } else {
+        toggleheading.textContent = "Don't have an account?";
+        toggletext.textContent = "Sign up to get an account";
+        togglebtn.textContent = "Sign Up";
+      }
+    });
+  </script>
+  <script>
+  setTimeout(() => {
+    const msg = document.querySelector('.response-message');
+    if (msg) {
+      msg.style.opacity = '0';
+      msg.style.transform = 'translateY(-10px)';
+    }
+  }, 2000); // 1 second
+  </script>
+  <a href="/" class="back-home">← Back to Home</a>
+  
+  
+</body>
+</html>

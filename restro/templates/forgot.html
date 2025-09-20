@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='forgot.css') }}">
+</head>
+<body>
+  <div class="wrapper" id="formwrapper">
+    <div class="form-container">
+      <h2>Forgot Password</h2>
+      <form method="POST" action="/forgot">
+        <input type="email" name="email" placeholder="Enter your registered email" required />
+        <button type="submit" class="submit-btn">Send Reset Link</button>
+        {% if message %}
+          <div class="response-message">{{ message }}</div>
+        {% endif %}
+      </form>
+      <a href="/login" class="back-home">← Back to Login</a>
+    </div>
+  </div>
+</body>
+</html>

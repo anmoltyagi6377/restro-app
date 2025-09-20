@@ -1,0 +1,121 @@
+/* Profile Menu Styles */
+.profile-menu-trigger {
+    position: relative;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-menu-trigger img,
+.profile-menu-trigger .letter-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.letter-avatar {
+    background: #667eea;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.profile-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 280px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(3px);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.profile-menu-trigger:hover .profile-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+.profile-header img,
+.profile-header .letter-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 3px solid #667eea;
+}
+
+.profile-header .letter-avatar {
+    font-size: 2em;
+    margin: 0 auto 10px;
+}
+
+.profile-name {
+    font-size: 2em;
+    font-weight: 600;
+    color: #fcfcfc;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    font-size: 0.9em;
+    color: #f3ebeb;
+}
+
+.profile-menu-items {
+    padding: 10px 0;
+}
+
+.menu-item {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fcf4f4;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.menu-item:hover {
+    background-color: #f5f7ff;
+}
+
+.menu-item i {
+    font-size: 1.2em;
+    color: #2d50ec;
+}
+
+.menu-item.edit-profile {
+    color: #667eea;
+    font-weight: 500;
+}
+
+.menu-item.logout {
+    color: #ff4757;
+    border-top: 1px solid #eee;
+}
+
+/* Navigation bar modifications */
+.nav-profile {
+    margin-left: auto;
+    position: relative;
+}
